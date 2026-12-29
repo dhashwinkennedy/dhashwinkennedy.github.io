@@ -1,4 +1,4 @@
-import { Bot, Database, Layout, Server, Wrench, Workflow } from "lucide-react";
+import { Bot, Cloud, Code2, Server, Workflow } from "lucide-react";
 import React from "react";
 
 // ── Asset imports ─────────────────────────────────────────────────────────────
@@ -13,14 +13,6 @@ import prj1S8 from "./assets/screenshot/prj1S8.jpg";
 
 
 import CrescentLogo from "./assets/Crescent_logo.png"
-
-import prj2S1 from "./assets/screenshot/prj2S1.jpg";
-import prj2S2 from "./assets/screenshot/prj2S2.jpg";
-import prj2S3 from "./assets/screenshot/prj2S3.jpg";
-
-
-import prj3S1 from "./assets/screenshot/prj3S1.jpg";
-import prj3S2 from "./assets/screenshot/prj3S2.jpg";
 
 import prj4Image from "./assets/prj4.jpg";
 import prj4S1 from "./assets/screenshot/prj4S1.jpg";
@@ -41,13 +33,23 @@ import prj6S3 from "./assets/screenshot/prj6S3.jpg";
 
 import FastAPICertImg from "./assets/udemy-FastAPI.jpg";
 import ChatbotCertImg from "./assets/udemy-Chatbot.jpg";
-import n8nCertImg from "./assets/udemy-n8n.jpg";
 import MERNCertImg from "./assets/udemy-MERN.jpg";
-import GuviPythonCertImg from "./assets/GUVI-Python.jpg";
-import GuviJavaScriptCertImg from "./assets/GUVI-JavaScript.jpg";
-import GuviHTMLCSSCertImg from "./assets/GUVI-HTMLCSS.jpg";
-
-import HackeRankPythonBasicCertImg from "./assets/HACKERRANK-Python.jpg";
+import GoogleITAutomationCertImg from "./assets/coursera/google-it-automation-with-python.jpg";
+import CourseraCrashCoursePythonImg from "./assets/coursera/crash-course-on-python.jpg";
+import CourseraPythonOSImg from "./assets/coursera/using-python-to-interact-with-the-operating-system.jpg";
+import CourseraGitGitHubImg from "./assets/coursera/introduction-to-git-and-github.jpg";
+import CourseraTroubleshootingImg from "./assets/coursera/troubleshooting-and-debugging-techniques.jpg";
+import CourseraConfigCloudImg from "./assets/coursera/configuration-management-and-the-cloud.jpg";
+import CourseraAutomatingTasksImg from "./assets/coursera/automating-real-world-tasks-with-python.jpg";
+import CourseraJobSearchAIImg from "./assets/coursera/accelerate-your-job-search-with-ai.jpg";
+import LearnWithCommunitiesBanner from "./assets/google-cloud/learn-with-communities-mobile-banner.webp";
+import GcpSpeechApiImg from "./assets/google-cloud/using-the-google-cloud-speech-api.png";
+import GcpVisionApiImg from "./assets/google-cloud/analyze-images-with-the-cloud-vision-api.png";
+import GcpAiStudioImg from "./assets/google-cloud/develop-ai-powered-prototypes-in-google-ai-studio.png";
+import GcpSpeechLangImg from "./assets/google-cloud/implement-speech-and-language-solutions-with-pre-trained-apis.png";
+import GcpFirstGeminiImg from "./assets/google-cloud/create-your-first-gemini-application.png";
+import GcpIamRolesImg from "./assets/google-cloud/configure-service-accounts-and-iam-roles-for-google-cloud.png";
+import GcpComputeBasicsImg from "./assets/google-cloud/the-basics-of-google-cloud-compute.png";
 import IndustrIxThumbnail from "./assets/achievements/INDUSTRIX_1.jpg";
 import IndustrIxPhoto2 from "./assets/achievements/INDUSTRIX_2.jpg";
 import IndustrIxPhoto3 from "./assets/achievements/INDUSTRIX_3.jpg";
@@ -57,6 +59,11 @@ import TECHCYCLE1 from "./assets/achievements/TECHCYCLE_1.jpg";
 import TECHCYCLE2 from "./assets/achievements/TECHCYCLE_2.jpg";
 import TECHCYCLE3 from "./assets/achievements/TECHCYCLE_3.jpg";
 import TECHCYCLE4 from "./assets/achievements/TECHCYCLE_4.jpg";
+
+import RESEARCH_ARENA_1 from "./assets/achievements/RESEARCH_ARENA_1.jpg";
+import RESEARCH_ARENA_2 from "./assets/achievements/RESEARCH_ARENA_2.jpg";
+import RESEARCH_ARENA_3 from "./assets/achievements/RESEARCH_ARENA_3.jpg";
+import RESEARCH_ARENA_4 from "./assets/achievements/RESEARCH_ARENA_4.jpg";
 
 // ─── PROJECTS ────────────────────────────────────────────────────────────────
 export interface ProjectSkill {
@@ -91,15 +98,13 @@ export function localLogoUrl(iconUrl: string): string {
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg": "css3-original.svg",
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg": "javascript-original.svg",
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg": "nodejs-original.svg",
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg": "selenium-original.svg",
-    "https://api.iconify.design/simple-icons:meta.svg?color=%230866FF": "meta.svg",
     "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/google-gemini-icon.svg": "google-gemini.svg",
-    "https://raw.githubusercontent.com/python-pillow/pillow-logo/main/pillow-logo-248x250.png": "pillow-logo.png",
-    "https://api.iconify.design/simple-icons:cloudinary.svg?color=%233448C5": "cloudinary.svg",
     "https://api.iconify.design/logos:openai-icon.svg": "openai-icon.svg",
     "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/cog.svg": "cog.svg",
     "https://api.iconify.design/lucide:brain-circuit.svg": "brain-circuit.svg",
     "https://api.iconify.design/lucide:bot.svg": "bot.svg",
+    "https://cdn.simpleicons.org/coursera": "coursera.svg",
+    "https://cdn.qwiklabs.com/google-skills.png": "google-skills.png",
   };
 
   const fileName = fileByRemoteUrl[iconUrl.trim()];
@@ -299,85 +304,6 @@ export const projects: Project[] = [
       { name: "Express.js", iconUrl: "" },
     ],
   },
-  {
-    id: 2,
-    image: prj2S1,
-    title: "Daily Price Monitoring & Data Extraction Engine for Amazon Search Results",
-    query: "amazon-price-tracker",
-    date: "April 30, 2026",
-    shortDesc:
-      "An automated Amazon search scraper built with Python, Selenium, and BS4. It extracts ASINs and real-time pricing data across multiple pages and stores it in a structured JSON format for historical tracking.",
-    longDesc:
-      "This Python project is an automated tool that scrapes Amazon search results to collect product ASINs and their current prices. Using **Selenium** and **BeautifulSoup**, it navigates through multiple pages of search results and saves the data into a structured **JSON** file. It is designed to help users track price changes over time and features an automatic driver setup for easy installation.",
-    github: "https://github.com/dhashwinkennedy/Amazon-Search-Price-Tracker-An-Automated-Data-Extraction-with-Selenium-BS4",
-    live: "",
-    // Replace with your own imported screenshot assets or URLs
-    screenshots: [prj2S1, prj2S2, prj2S3],
-    warning:
-      "This project is strictly for educational and learning purposes. It demonstrates web scraping and automation concepts using Selenium. It is not intended for commercial use. Users are responsible for complying with Amazon's Terms of Service and legal requirements.",
-    skills: [
-      {
-        name: "Python",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-      {
-        name: "Selenium WebDriver",
-        iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg"
-      },
-      {
-        name: "Automation",
-        iconUrl: ""
-      },
-      {
-        name: "BeautifulSoup4",
-        iconUrl: ""
-      }, {
-        name: "webdriver-manager",
-        iconUrl: ""
-      }
-    ],
-  }, {
-    id: 3,
-    image: prj3S1,
-    title: "AI-Powered Social Media Quote Publisher ",
-    query: "ai-powered-social-media-quote-publisher",
-    date: "June 06, 2026",
-    shortDesc:
-      "Automate your social media with this Python pipeline. It uses Google Gemini to generate quotes, Pillow to design graphics, Cloudinary for hosting, and the Meta Graph API to auto-publish to Instagram & Facebook.",
-    longDesc:
-      "The AI-Powered Social Media Quote Publisher is a fully automated content engine that handles creation to distribution. First, the Google Gemini API dynamically generates motivational morning quotes. Next, the Pillow library programmatically overlays this text onto a pre-designed image template. The final graphic is uploaded to Cloudinary to secure a public CDN link. Finally, the Meta Graph API uses this link to cross-publish the post to Instagram and Facebook simultaneously.",
-    github: "https://github.com/dhashwinkennedy/AI-Powered-Social-Media-Quote-Publisher",
-    live: "",
-    // Replace with your own imported screenshot assets or URLs
-    screenshots: [prj3S1, prj3S2],
-    warning: "",
-    skills: [
-      {
-        name: "Python",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-      {
-        name: "Meta Graph API",
-        iconUrl: "https://api.iconify.design/simple-icons:meta.svg?color=%230866FF"
-      },
-      {
-        name: "Google Gemini API",
-        iconUrl: "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/google-gemini-icon.svg"
-      },
-      {
-        name: "Pillow Image Processing",
-        iconUrl: "https://raw.githubusercontent.com/python-pillow/pillow-logo/main/pillow-logo-248x250.png"
-      }, {
-        name: "Cloudinary Hosting",
-        iconUrl: "https://api.iconify.design/simple-icons:cloudinary.svg?color=%233448C5"
-      }, {
-        name: "Automation",
-        iconUrl: ""
-      },
-    ],
-  },
 
   // Add more projects here — just import the image at the top and set image: yourImport
 ];
@@ -515,39 +441,111 @@ Implemented a simulation-based, multi-depot routing approach with automatic pick
       TECHCYCLE4
     ],
   },
+  {
+    id: "research-arena-2026",
+    title: "Third Place — RESEARCH ARENA 2026",
+    rank: 3,
+    tag: "Second Runner-up",
+    thumbnail: RESEARCH_ARENA_1,
+    shortDescription:
+      "Secured **3rd Place** at Research Arena 2026, organised by the Office of Student Affairs, B.S. Abdur Rahman Crescent Institute of Science and Technology.",
+    eventName: "Research Arena 2026",
+    organizedBy:
+      "Office of Student Affairs, B.S. Abdur Rahman Crescent Institute of Science and Technology",
+    date: "October 22–23, 2026",
+    place: "B.S. Abdur Rahman Crescent Institute of Science and Technology",
+    teamMembers: [
+      {
+        name: "Kathirselvan T",
+        url: "https://www.linkedin.com/in/kathirselvan-t/",
+      },
+      {
+        name: "Faisal Ahmed",
+        url: "https://www.linkedin.com/in/faisal-ahmed-391451427/",
+      },
+      { name: "Mohammed Fahad A" },
+    ],
+    longDescription:
+      `**3rd Place – Research Arena 2026**
+
+Secured **3rd Place** at Research Arena 2026, organised by the Office of Student Affairs, B.S. Abdur Rahman Crescent Institute of Science and Technology.
+
+Presented our project, **"Beyond Benchmark Scores: Towards Reliable and Trustworthy AI Agents"**, focusing on improving AI agent reliability through evidence validation and responsible decision-making.
+
+Built the Research Arena Evaluation Platform to manage JSON/JSONL datasets, configure LLM backends, and run isolated single-condition or paired Baseline vs. EGAL experiments with frozen configuration preservation, provenance isolation, and automated evaluation analytics.`,
+    images: [
+      RESEARCH_ARENA_1,
+      RESEARCH_ARENA_3,
+      RESEARCH_ARENA_4,
+      RESEARCH_ARENA_2,
+    ],
+  },
 ];
 
 // ─── SKILLS (Skills tab) ──────────────────────────────────────────────────────
 export const skills = [
   {
-    category: "AI & Chatbots",
-    items: ["Google Gemini API", "OpenAI API", "Claude API", "Telegram Bots", "Discord Bots", "WhatsApp Business API"],
+    category: "Languages",
+    items: [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "HTML5",
+      "CSS3",
+      "Bash / Shell",
+    ],
+    icon: React.createElement(Code2, { size: 20 }),
+  },
+  {
+    category: "AI & Machine Learning",
+    items: [
+      "Google Gemini API",
+      "OpenAI API",
+      "Google AI Studio",
+      "LangChain",
+      "Tavily Search",
+      "PyTorch (MobileNetV3)",
+      "Cloud Vision API",
+      "Speech-to-Text API",
+    ],
     icon: React.createElement(Bot, { size: 20 }),
   },
   {
-    category: "Automation",
-    items: ["n8n", "Selenium", "Python Automation", "OAUTH 2.0", "Cron Jobs", "Webhooks"],
+    category: "Automation & APIs",
+    items: [
+      "Telegram Bot API",
+      "Google Drive API",
+      "Dropbox API",
+      "Meta Graph API",
+      "OAuth 2.0",
+      "Webhooks",
+      "Pillow",
+    ],
     icon: React.createElement(Workflow, { size: 20 }),
   },
   {
-    category: "Backend",
-    items: ["Python FastAPI", "Node.js", "Express.js", "SQLAlchemy"],
+    category: "Backend & Databases",
+    items: [
+      "FastAPI",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "MongoDB",
+    ],
     icon: React.createElement(Server, { size: 20 }),
   },
   {
-    category: "Databases",
-    items: ["MongoDB", "PostgreSQL"],
-    icon: React.createElement(Database, { size: 20 }),
-  },
-  {
-    category: "Tools",
-    items: ["Git & GitHub", "Cloudinary API", "LangChain", "Tavily Search"],
-    icon: React.createElement(Wrench, { size: 20 }),
-  },
-  {
-    category: "Frontend",
-    items: ["React", "HTML5", "CSS3", "JavaScript"],
-    icon: React.createElement(Layout, { size: 20 }),
+    category: "Cloud & Tools",
+    items: [
+      "Google Cloud (Compute Engine, IAM)",
+      "Git & GitHub",
+      "Cloudinary",
+      "Linux / OS Automation",
+    ],
+    icon: React.createElement(Cloud, { size: 20 }),
   },
 ];
 
@@ -569,7 +567,265 @@ export const education: Education[] = [
 ];
 
 // ─── CERTIFICATES ─────────────────────────────────────────────────────────────
-export const certificates = [
+export interface CertificateSkill {
+  name: string;
+  iconUrl: string;
+}
+
+export interface SubCertificate {
+  id: string;
+  image: string;
+  title: string;
+  date: string;
+  issuer?: string;
+  /** Optional type label (e.g. "Skill Badge · Introductory" or "Completion Badge"). */
+  badgeType?: string;
+  verifyLink: string;
+}
+
+export interface Certificate {
+  id: number;
+  image: string;
+  imageClass: string;
+  title: string;
+  date: string;
+  description: string;
+  issuer: string;
+  verifyLink: string;
+  /** Optional button label override (defaults to "Verify Certificate"). */
+  verifyLabel?: string;
+  /** When true, hides the main verify button and right-aligns the expand toggle. */
+  hideVerifyButton?: boolean;
+  skills: CertificateSkill[];
+  /** Optional badge label for multi-course credentials (e.g. "Professional Certificate"). */
+  badge?: string;
+  /** Optional visual theme for grouped credentials. */
+  theme?: "coursera" | "google";
+  /** Optional provider logo URL (remapped to a local copy via `localLogoUrl`). */
+  providerLogo?: string;
+  /** When true, renders `providerLogo` as a standalone wordmark without duplicate text. */
+  providerLogoOnly?: boolean;
+  /** Optional provider display name (shown alongside `providerLogo` when set). */
+  providerName?: string;
+  /** Optional unit wording for the count badge (defaults to Course / Courses). */
+  unitLabel?: { singular: string; plural: string };
+  /** Optional dropdown toggle and panel heading wording overrides. */
+  toggleLabels?: { show: string; hide: string; heading: string };
+  /** Optional list of individual course certificates or badges included inside this credential. */
+  courses?: SubCertificate[];
+}
+
+export const certificates: Certificate[] = [
+  {
+    id: 10,
+    image: LearnWithCommunitiesBanner,
+    imageClass: "google-cloud",
+    title: "Google Cloud: Learn with Communities",
+    date: "December 24, 2026",
+    badge: "Study Jam",
+    theme: "google",
+    providerLogo: "https://cdn.qwiklabs.com/google-skills.png",
+    providerLogoOnly: true,
+    providerName: "Google Skills",
+    unitLabel: { singular: "Badge", plural: "Badges" },
+    toggleLabels: {
+      show: "View 7 Badges",
+      hide: "Hide Badges",
+      heading: "Earned Badges (7)",
+    },
+    verifyLabel: "View Google Skills Profile",
+    hideVerifyButton: true,
+    description:
+      "Participated in Google Cloud: Learn with Communities 2026, a hands-on student study jam on Google Skills. Completed guided labs across Cloud Compute, IAM & Security, Speech-to-Text, Cloud Vision, Google AI Studio, and Gemini applications, earning 6 Skill Badges and 1 Completion Badge.",
+    issuer: "Google Cloud (via Google Skills & Unstop)",
+    verifyLink:
+      "https://www.skills.google/public_profiles/24bb8418-9b45-4499-a5ab-f9121a2345e0",
+    skills: [
+      {
+        name: "Google Cloud",
+        iconUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg",
+      },
+      {
+        name: "Gemini",
+        iconUrl:
+          "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/google-gemini-icon.svg",
+      },
+      { name: "Cloud Vision API", iconUrl: "" },
+      { name: "Speech-to-Text API", iconUrl: "" },
+      { name: "Google AI Studio", iconUrl: "" },
+      { name: "IAM & Compute Engine", iconUrl: "" },
+    ],
+    courses: [
+      {
+        id: "using-the-google-cloud-speech-api",
+        image: GcpSpeechApiImg,
+        title: "Using the Google Cloud Speech API",
+        date: "December 24, 2026",
+        issuer: "Google Cloud",
+        badgeType: "Skill Badge · Introductory",
+        verifyLink:
+          "https://www.skills.google/public_profiles/24bb8418-9b45-4499-a5ab-f9121a2345e0/badges/30582910",
+      },
+      {
+        id: "analyze-images-with-the-cloud-vision-api",
+        image: GcpVisionApiImg,
+        title: "Analyze Images with the Cloud Vision API",
+        date: "December 24, 2026",
+        issuer: "Google Cloud",
+        badgeType: "Skill Badge · Introductory",
+        verifyLink:
+          "https://www.skills.google/public_profiles/24bb8418-9b45-4499-a5ab-f9121a2345e0/badges/30581431",
+      },
+      {
+        id: "develop-ai-powered-prototypes-in-google-ai-studio",
+        image: GcpAiStudioImg,
+        title: "Develop AI-powered Prototypes in Google AI Studio",
+        date: "December 24, 2026",
+        issuer: "Google Cloud",
+        badgeType: "Skill Badge · Introductory",
+        verifyLink:
+          "https://www.skills.google/public_profiles/24bb8418-9b45-4499-a5ab-f9121a2345e0/badges/30576763",
+      },
+      {
+        id: "implement-speech-and-language-solutions-with-pre-trained-apis",
+        image: GcpSpeechLangImg,
+        title: "Implement Speech and Language Solutions with Pre-trained APIs",
+        date: "December 22, 2026",
+        issuer: "Google Cloud",
+        badgeType: "Skill Badge · Introductory",
+        verifyLink:
+          "https://www.skills.google/public_profiles/24bb8418-9b45-4499-a5ab-f9121a2345e0/badges/30533705",
+      },
+      {
+        id: "create-your-first-gemini-application",
+        image: GcpFirstGeminiImg,
+        title: "Create Your First Gemini Application",
+        date: "December 22, 2026",
+        issuer: "Google Cloud",
+        badgeType: "Completion Badge",
+        verifyLink:
+          "https://www.skills.google/public_profiles/24bb8418-9b45-4499-a5ab-f9121a2345e0/badges/30533388",
+      },
+      {
+        id: "configure-service-accounts-and-iam-roles-for-google-cloud",
+        image: GcpIamRolesImg,
+        title: "Configure Service Accounts and IAM Roles for Google Cloud",
+        date: "December 22, 2026",
+        issuer: "Google Cloud",
+        badgeType: "Skill Badge · Introductory",
+        verifyLink:
+          "https://www.skills.google/public_profiles/24bb8418-9b45-4499-a5ab-f9121a2345e0/badges/30519664",
+      },
+      {
+        id: "the-basics-of-google-cloud-compute",
+        image: GcpComputeBasicsImg,
+        title: "The Basics of Google Cloud Compute",
+        date: "December 22, 2026",
+        issuer: "Google Cloud",
+        badgeType: "Skill Badge · Introductory",
+        verifyLink:
+          "https://www.skills.google/public_profiles/24bb8418-9b45-4499-a5ab-f9121a2345e0/badges/30510122",
+      },
+    ],
+  },
+  {
+    id: 9,
+    image: GoogleITAutomationCertImg,
+    imageClass: "coursera",
+    title: "Google IT Automation with Python",
+    date: "December 19, 2026",
+    badge: "Professional Certificate",
+    theme: "coursera",
+    providerLogo: "https://cdn.simpleicons.org/coursera",
+    providerName: "Coursera",
+    description:
+      "Completed Google's 7-course Professional Certificate covering Python programming, OS interaction, Git & GitHub, troubleshooting and debugging, configuration management, cloud automation, and real-world IT automation workflows.",
+    issuer: "Google (via Coursera)",
+    verifyLink:
+      "https://www.coursera.org/account/accomplishments/specialization/PB7J48VNRFO2",
+    skills: [
+      {
+        name: "Python",
+        iconUrl:
+          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+      },
+      {
+        name: "Automation",
+        iconUrl:
+          "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/cog.svg",
+      },
+      { name: "Git & GitHub", iconUrl: "" },
+      { name: "Debugging", iconUrl: "" },
+      { name: "Configuration Management", iconUrl: "" },
+      { name: "Cloud", iconUrl: "" },
+    ],
+    courses: [
+      {
+        id: "crash-course-on-python",
+        image: CourseraCrashCoursePythonImg,
+        title: "Crash Course on Python",
+        date: "August 23, 2026",
+        issuer: "Google",
+        verifyLink:
+          "https://www.coursera.org/account/accomplishments/verify/06ESWH5ARDJT",
+      },
+      {
+        id: "using-python-to-interact-with-the-operating-system",
+        image: CourseraPythonOSImg,
+        title: "Using Python to Interact with the Operating System",
+        date: "November 2, 2026",
+        issuer: "Google",
+        verifyLink:
+          "https://www.coursera.org/account/accomplishments/verify/YGE9AYX0LAW7",
+      },
+      {
+        id: "introduction-to-git-and-github",
+        image: CourseraGitGitHubImg,
+        title: "Introduction to Git and GitHub",
+        date: "November 2, 2026",
+        issuer: "Google",
+        verifyLink:
+          "https://www.coursera.org/account/accomplishments/verify/R6IU4OEZ3YRV",
+      },
+      {
+        id: "troubleshooting-and-debugging-techniques",
+        image: CourseraTroubleshootingImg,
+        title: "Troubleshooting and Debugging Techniques",
+        date: "November 24, 2026",
+        issuer: "Google",
+        verifyLink:
+          "https://www.coursera.org/account/accomplishments/verify/OPQUFTEUUVTM",
+      },
+      {
+        id: "configuration-management-and-the-cloud",
+        image: CourseraConfigCloudImg,
+        title: "Configuration Management and the Cloud",
+        date: "December 13, 2026",
+        issuer: "Google",
+        verifyLink:
+          "https://www.coursera.org/account/accomplishments/verify/54C4XIZP4CBQ",
+      },
+      {
+        id: "automating-real-world-tasks-with-python",
+        image: CourseraAutomatingTasksImg,
+        title: "Automating Real-World Tasks with Python",
+        date: "December 19, 2026",
+        issuer: "Google",
+        verifyLink:
+          "https://www.coursera.org/account/accomplishments/verify/6HDIW28J3XR0",
+      },
+      {
+        id: "accelerate-your-job-search-with-ai",
+        image: CourseraJobSearchAIImg,
+        title: "Accelerate Your Job Search with AI",
+        date: "December 19, 2026",
+        issuer: "Google",
+        verifyLink:
+          "https://www.coursera.org/account/accomplishments/verify/XZYUE4S0KJ0D",
+      },
+    ],
+  },
   {
     id: 1,
     image: FastAPICertImg,
@@ -628,27 +884,6 @@ export const certificates = [
 
   },
   {
-    id: 2,
-    image: n8nCertImg,
-    imageClass: "udemy",
-    title: "Complete N8N and AI Automation Masterclass",
-    date: "July 13, 2026",
-    description:
-      "Learned n8n automation, AI workflows, API integrations, webhooks, and no-code workflow orchestration",
-    issuer: "Udemy",
-    verifyLink:
-      "https://www.udemy.com/certificate/UC-36798410-c3c9-4997-821c-50005b710f8e/",
-    skills: [
-      {
-        name: "n8n",
-        iconUrl:
-          "https://cdn.simpleicons.org/n8n",
-      },
-
-    ],
-
-  }
-  , {
     id: 3,
     image: MERNCertImg,
     imageClass: "udemy",
@@ -691,85 +926,6 @@ export const certificates = [
           "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
       },
       { name: "Express.js", iconUrl: "" },
-    ],
-  },
-
-
-  {
-    id: 4,
-    image: HackeRankPythonBasicCertImg,
-    imageClass: "udemy",
-    title: "HackerRank Python(Basic)",
-    date: "November 08, 2025",
-    description:
-      "Certified in core Python proficiency, covering data structures, functional programming, and algorithmic problem-solving through rigorous HackerRank challenges.",
-    issuer: "HackerRank",
-    verifyLink: "https://www.hackerrank.com/certificates/7e06a78c2a91",
-    skills: [
-      {
-        name: "Python",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-    ],
-  },
-  {
-    id: 5,
-    image: GuviPythonCertImg,
-    imageClass: "guvi",
-    title: "Python Certification of Completion",
-    date: "May 18, 2024",
-    description:
-      "Completed a certification course covering core Python programming concepts and applications.",
-    issuer: "HCLGUVI",
-    verifyLink: "https://www.guvi.in/share-certificate/907811kJ0BD65C3H2I",
-    skills: [
-      {
-        name: "Python",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-    ],
-  },
-  {
-    id: 6,
-    image: GuviJavaScriptCertImg,
-    imageClass: "guvi",
-    title: "JavaScript Certification of Completion",
-    date: "May 11, 2025",
-    description:
-      "Completed a certification course covering core JavaScript programming concepts and applications.",
-    issuer: "HCLGUVI",
-    verifyLink: "https://www.guvi.in/verify-certificate?id=567e5c4l380A5R9091",
-    skills: [
-      {
-        name: "JavaScript",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-      },
-    ],
-  },
-  {
-    id: 7,
-    image: GuviHTMLCSSCertImg,
-    imageClass: "guvi",
-    title: "HTML & CSS Certification of Completion",
-    date: "May 06, 2025",
-    description:
-      "Completed a comprehensive program covering semantic HTML5 and modern CSS3. Focused on responsive design, Flexbox, and CSS Grid to build accessible, mobile-first user interfaces.",
-    issuer: "HCLGUVI",
-    verifyLink: "https://www.guvi.in/share-certificate/4861c9lB7r6E42s3Lj",
-    skills: [
-      {
-        name: "HTML",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-      },
-      {
-        name: "CSS",
-        iconUrl:
-          "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-      },
     ],
   },
   // Add more certificates here — import the image at the top and set image: yourImport
