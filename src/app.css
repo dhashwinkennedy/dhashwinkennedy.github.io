@@ -13,6 +13,24 @@
   --indigo: #4f46e5;
   --indigo-dark: #3730a3;
   --indigo-light: #e0e7ff;
+  --coursera-blue: #0056d2;
+  --coursera-blue-dark: #00419e;
+  --coursera-blue-light: #ebf3ff;
+  --coursera-surface: #f5f9ff;
+  --google-blue: #4285f4;
+  --google-blue-dark: #1967d2;
+  --google-blue-light: #e8f0fe;
+  --google-red: #ea4335;
+  --google-yellow: #fbbc04;
+  --google-green: #34a853;
+  --google-surface: #f8faff;
+  --google-bar: linear-gradient(
+    90deg,
+    #4285f4 0% 25%,
+    #ea4335 25% 50%,
+    #fbbc04 50% 75%,
+    #34a853 75% 100%
+  );
   --zinc-900: #18181b;
   --zinc-800: #27272a;
   --zinc-700: #3f3f46;
@@ -454,7 +472,7 @@ svg {
 .tab-bar {
   display: flex;
   width: 100%;
-  max-width: 600px;
+  max-width: 720px;
 }
 .tab-btn {
   flex: 1;
@@ -510,6 +528,7 @@ svg {
 #projects-section,
 #achievements-section,
 #skills-section,
+#education-section,
 #certificates-section {
   scroll-margin-top: var(--section-scroll-offset);
 }
@@ -1657,10 +1676,155 @@ svg {
 }
 .cert-card {
   cursor: default;
+  flex-direction: column;
 }
 .cert-card:hover {
   transform: none;
   box-shadow: none;
+}
+.cert-card--professional {
+  border-color: rgba(0, 86, 210, 0.3);
+  border-top: 3px solid var(--coursera-blue);
+}
+.cert-card--professional:hover {
+  border-color: rgba(0, 86, 210, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 86, 210, 0.11);
+}
+.cert-card--professional .skill-badge {
+  border-left-color: var(--coursera-blue);
+}
+
+/* ── Google theme (Learn with Communities / Google Skills) ── */
+.cert-card--google {
+  border-top: none;
+  border-color: rgba(66, 133, 244, 0.32);
+  padding-top: 4px;
+}
+.cert-card--google::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--google-bar);
+  z-index: 2;
+}
+.cert-card--google:hover {
+  border-color: rgba(66, 133, 244, 0.58);
+  box-shadow: 0 12px 32px rgba(66, 133, 244, 0.13);
+}
+.cert-card--google .skill-badge:nth-child(4n + 1) {
+  border-left-color: var(--google-blue);
+}
+.cert-card--google .skill-badge:nth-child(4n + 2) {
+  border-left-color: var(--google-red);
+}
+.cert-card--google .skill-badge:nth-child(4n + 3) {
+  border-left-color: var(--google-yellow);
+}
+.cert-card--google .skill-badge:nth-child(4n + 4) {
+  border-left-color: var(--google-green);
+}
+.cert-card--google .cert-pro-badge {
+  background: var(--google-blue-light);
+  color: var(--google-blue-dark);
+  border-color: rgba(66, 133, 244, 0.25);
+}
+.cert-card--google .cert-expand-btn {
+  border-color: var(--google-blue-dark);
+  color: var(--google-blue-dark);
+}
+.cert-card--google .cert-expand-btn:hover {
+  background: var(--google-blue-light);
+}
+.cert-card--google .cert-expand-btn.is-expanded {
+  background: var(--google-blue-dark);
+  border-color: var(--google-blue-dark);
+  color: #fff;
+}
+.cert-card--google .cert-expand-btn.is-expanded:hover {
+  background: #1558b0;
+  border-color: #1558b0;
+}
+.cert-card--google .cert-courses-panel {
+  border-top-color: rgba(66, 133, 244, 0.2);
+  background: var(--google-surface);
+}
+.cert-card--google .cert-courses-heading {
+  color: var(--google-blue-dark);
+}
+.cert-card--google .cert-courses-provider {
+  border-color: rgba(66, 133, 244, 0.22);
+}
+.cert-card--google .cert-course-item:hover {
+  border-color: rgba(66, 133, 244, 0.45);
+  box-shadow: 0 6px 18px rgba(66, 133, 244, 0.1);
+}
+.cert-card--google .cert-course-thumb-btn:hover {
+  border-color: var(--google-blue);
+}
+.cert-card--google .cert-course-thumb-btn:focus-visible {
+  outline-color: var(--google-blue);
+}
+.cert-card--google .cert-course-index {
+  background: var(--google-blue-light);
+  color: var(--google-blue-dark);
+}
+.cert-provider-wordmark {
+  height: 15px;
+  width: auto;
+  display: block;
+}
+.cert-courses-provider--inline {
+  padding: 4px 10px;
+}
+.cert-course-type {
+  font-weight: 700;
+  color: var(--zinc-700);
+}
+.cert-card-main {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.cert-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cert-pro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--coursera-blue-light);
+  color: var(--coursera-blue-dark);
+  border: 1px solid rgba(0, 86, 210, 0.18);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.cert-provider-logo {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.cert-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--zinc-100);
+  color: var(--zinc-700);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .Certificate-img-pic {
@@ -1674,9 +1838,24 @@ svg {
   width: 220px;
   height: 165px;
 }
+.Certificate-img-pic.coursera {
+  width: 220px;
+  height: 175px;
+}
+.Certificate-img-pic.google-cloud {
+  width: 220px;
+  height: 145px;
+}
 .Certificate-img-pic.guvi {
   width: 180px;
   height: 135px;
+}
+.cert-img-clickable {
+  cursor: zoom-in;
+  transition: transform var(--transition);
+}
+.cert-img-clickable:hover {
+  transform: scale(1.03);
 }
 
 .cert-skills {
@@ -1710,6 +1889,239 @@ svg {
   display: flex;
   justify-content: flex-end;
   margin-top: 20px;
+}
+.cert-actions {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cert-actions--end {
+  justify-content: flex-end;
+}
+
+.cert-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--coursera-blue);
+  background: #fff;
+  color: var(--coursera-blue);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+.cert-expand-btn:hover {
+  background: var(--coursera-blue-light);
+  transform: translateY(-1px);
+}
+.cert-expand-btn:active {
+  transform: scale(0.97);
+}
+.cert-expand-btn.is-expanded {
+  background: var(--coursera-blue);
+  color: #fff;
+}
+.cert-expand-btn.is-expanded:hover {
+  background: var(--coursera-blue-dark);
+  border-color: var(--coursera-blue-dark);
+}
+.cert-expand-chevron {
+  transition: transform 0.22s ease;
+}
+.cert-expand-btn.is-expanded .cert-expand-chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Expandable courses inside a Professional Certificate ── */
+.cert-courses-panel {
+  overflow: hidden;
+  border-top: 1.5px solid rgba(0, 86, 210, 0.16);
+  background: var(--coursera-surface);
+  width: 100%;
+}
+.cert-courses-inner {
+  padding: 18px 20px 20px;
+}
+.cert-courses-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.cert-courses-heading {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--coursera-blue-dark);
+}
+.cert-courses-provider {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 1px solid rgba(0, 86, 210, 0.2);
+  color: var(--coursera-blue-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.cert-courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cert-course-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1.5px solid var(--zinc-200);
+  border-radius: 10px;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+.cert-course-item:hover {
+  border-color: rgba(0, 86, 210, 0.45);
+  box-shadow: 0 6px 18px rgba(0, 86, 210, 0.09);
+  transform: translateY(-1px);
+}
+.cert-course-thumb-btn {
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--zinc-200);
+  background: #fff;
+  cursor: zoom-in;
+  padding: 0;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.cert-course-thumb-btn:hover {
+  border-color: var(--coursera-blue);
+  transform: scale(1.04);
+}
+.cert-course-thumb-btn:focus-visible {
+  outline: 2.5px solid var(--coursera-blue);
+  outline-offset: 2px;
+}
+.cert-course-thumb {
+  width: 96px;
+  height: 74px;
+  object-fit: contain;
+  display: block;
+}
+.cert-course-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cert-course-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cert-course-index {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--coursera-blue-light);
+  color: var(--coursera-blue-dark);
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 1px;
+}
+.cert-course-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--zinc-900);
+}
+.cert-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding-left: 32px;
+}
+.cert-course-dot {
+  color: var(--zinc-400);
+}
+.cert-course-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cert-course-verify-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+.cert-course-verify-btn:hover {
+  background: var(--green-dark);
+  transform: scale(1.04);
+}
+.cert-course-verify-btn:active {
+  transform: scale(0.97);
+}
+
+/* Certificate lightbox caption bar */
+.cert-lightbox-box {
+  flex-direction: column;
+  gap: 12px;
+  max-width: min(92vw, 980px);
+}
+.cert-lightbox-box .lightbox-img {
+  max-width: 100%;
+  max-height: calc(88vh - 76px);
+  background: #fff;
+}
+.cert-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  background: rgba(24, 24, 27, 0.88);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+.cert-lightbox-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 
@@ -2494,6 +2906,19 @@ svg {
     height: clamp(160px, 32vh, 220px);
   }
 
+.tab-bar {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+.tab-btn {
+  flex: 1 0 auto;
+  padding: 14px 12px;
+  white-space: nowrap;
+}
 .share-modal-box {
     padding: 32px 20px 24px;
   }
@@ -2527,10 +2952,51 @@ svg {
   }
 
 .Certificate-img-pic.udemy,
+  .Certificate-img-pic.coursera,
+  .Certificate-img-pic.google-cloud,
   .Certificate-img-pic.guvi {
     width: 100%;
-    height: 130px;
+    height: 140px;
     border-right: none;
     border-bottom: 1px solid var(--zinc-200);
+  }
+  .cert-card-main {
+    flex-direction: column;
+  }
+  .cert-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .cert-actions .verify-btn,
+  .cert-actions .cert-expand-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .cert-courses-inner {
+    padding: 14px 12px 16px;
+  }
+  .cert-course-item {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+  .cert-course-thumb {
+    width: 78px;
+    height: 60px;
+  }
+  .cert-course-meta {
+    padding-left: 0;
+  }
+  .cert-course-verify-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .cert-lightbox-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cert-lightbox-footer .cert-course-verify-btn {
+    width: 100%;
+    justify-content: center;
   }
 }

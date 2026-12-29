@@ -6,7 +6,12 @@ import {
 } from "../constants";
 
 /** Portfolio sections that have a shareable hash URL. */
-export type Section = "projects" | "achievements" | "skills" | "certificates";
+export type Section =
+  | "projects"
+  | "achievements"
+  | "skills"
+  | "education"
+  | "certificates";
 
 export type Route =
   | { kind: "home" }
@@ -19,6 +24,7 @@ export const SECTION_IDS: Record<Section, string> = {
   projects: "projects-section",
   achievements: "achievements-section",
   skills: "skills-section",
+  education: "education-section",
   certificates: "certificates-section",
 };
 
@@ -33,6 +39,8 @@ const SECTION_ALIASES: Record<string, Section> = {
   achievements: "achievements",
   skill: "skills",
   skills: "skills",
+  education: "education",
+  educations: "education",
   certificate: "certificates",
   certificates: "certificates",
 };

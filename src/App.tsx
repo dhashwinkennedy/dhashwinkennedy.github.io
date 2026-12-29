@@ -11,6 +11,7 @@ import {
   Grid3X3,
   Cpu,
   Bookmark,
+  GraduationCap,
   Trophy,
   Mail,
   Instagram,
@@ -144,6 +145,7 @@ export default function App() {
     { id: "achievements", label: "Achievements", icon: <Trophy size={12} /> },
     { id: "certificates", label: "Certificates", icon: <Bookmark size={12} /> },
     { id: "skills",       label: "Skills",       icon: <Cpu size={12} /> },
+    { id: "education",    label: "Education",    icon: <GraduationCap size={12} /> },
   ];
 
   useEffect(() => {
@@ -552,16 +554,15 @@ export default function App() {
               )}
 
               {activeTab === "skills" && (
-                <div className="skills-education-layout" id="skills-section">
-                  <section className="skills-education-section">
-                    <h2 className="skills-education-heading">Skills</h2>
-                    <SkillsSection skills={skills} />
-                  </section>
-                  <section className="skills-education-section">
-                    <h2 className="skills-education-heading">Education</h2>
-                    <EducationSection education={education} />
-                  </section>
-                </div>
+                <section id="skills-section">
+                  <SkillsSection skills={skills} />
+                </section>
+              )}
+
+              {activeTab === "education" && (
+                <section id="education-section">
+                  <EducationSection education={education} />
+                </section>
               )}
 
               {activeTab === "certificates" && (
